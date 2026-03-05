@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Example drop list with Tailwind CSS and accessible buttons.">
+  <title>Clothes superMarket</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    
+    #fix{
+      border-radius: 10px;
+      transition-duration: 2s;
+      animation-name: fix;
+      animation-duration: 2s;
+      animation-timing-function: ease-in-out;
+      animation-delay: 0s;
+      
+    }
+
+    @keyframes fix {
+      0% {
+        
+        background-color: blue;
+        opacity: 0;
+      }
+      30% {
+       
+        background-color: sandybrown;
+        opacity: 1;
+      }
+      40% {
+          background-color: lightgray;
+          opacity: 0.5;
+        opacity: 1;
+        background-color: lightgray;
+      }
+      50% {
+        background-color: rgb(188, 146, 146);
+        opacity: 1;
+      }
+      60% {
+        background-color: rgb(241, 137, 137);
+        opacity: 0.5;
+      }
+      70% {
+        background-color: rgb(176, 212, 46);
+        opacity: 1;
+      }
+      80% {
+        background-color: rgb(241, 137, 137);
+        opacity: 0.5;
+      }
+      90% {
+        background-color: rgb(188, 146, 146);
+        opacity: 1;
+      }
+      
+    }
+
+
+  </style>
+
+</head>
+<body class="bg-gray-200">
+
+  <nav>
+    <div class="bg-gray-800 text-white p-4 flex justify-between items-center">
+      <h1 class="text-xl font-bold">Big Dady Clothes Shop</h1>
+      <ul class="flex gap-4">
+        <li>
+          <img src="icon.png" alt="" class="w-[30px]">
+        </li>
+        <li><a href="#" class="hover:text-gray-300">Home</a></li>
+        <li><a href="#" class="hover:text-gray-300">Products</a></li>
+        <li><a href="#" class="hover:text-gray-300">About</a></li>
+        <li><a href="#" class="hover:text-gray-300">Contact</a></li>
+        
+      </ul>
+    </div>
+
+    
+  </nav>
+
+
+  <!-- Messages card for successful add to card that pop up -->
+
+  <div class="fixed top-4 right-2 sm:top-6 sm:right-4 bg-green-500 text-white p-2 sm:p-3 rounded-2xl hidden w-11/12 sm:w-auto max-w-sm z-50" id="message">
+    <button class="bg-red-800 p-1 ml-0 sm:ml-80 hover:bg-red-700" id="cancel">❌Cancel</button>
+    <p class="text-sm sm:text-base">Welcome to Big Dady Clothes Shop!</p>
+    <p class="text-sm sm:text-base"> Congratulations! Item added to cart successfully! 🎉🎉</p>
+  </div>
+
+  <!-- The Loading Page Before Messages -->
+  <div class="fixed inset-0 bg-green-900 bg-opacity-90 flex items-center justify-center hidden z-50" id="loading">
+    <div class="bg-yellow-500 p-4 sm:p-6 rounded shadow-lg" id="fix">
+      <p class="text-sm sm:text-base">Please Wait Dominic fix this Soon.......</p>
+      <span class="text-center ml-0 sm:ml-12 text-lg sm:text-xl">⏳⏳⏳⏳</span>
+    </div>
+  </div>
+
+  <!-- Main container -->
+  <button class="bg-green-600 p-1 text-gray-50 w-[200px] mt-2" id="button">📋Dashboard</button>
+  <h3 class="text-lg font-semibold p-1 text-gray-700 text-center">Welcome to Big Dady Clothes Shop</h3>
+  <div class="flex flex-row gap-2">
+    <aside class="bg-gray-100 p-2 m-0 w-[200px] h-[400px] " id="hide">
+      <ul class="m-2 p-0">
+        <li class="mt-1">💨POS</li>
+        <li class="mt-3">➕SALES</li>
+        <li class="mt-3"> 💵Purchases</li>
+        <li class="mt-3"> 🎡Setting</li>
+        <li class="mt-3"> 💁‍♀️Hepl ?</li>
+      </ul>
+
+    </aside>
+
+    <!-- Content and Cards -->
+    <div class="bg-gray-300 w-full m-2 p-2">
+      <section>
+        
+        <section class="flex gap-1 mb-2">
+          <input type="search" placeholder="Search..." class="w-full p-2 mb-4 rounded border border-gray-300">
+        <button class="bg-orange-500 text-white p-1 h-10 rounded">Search</button>
+        <br>
+        </section>
+
+
+        <!-- The Card Grid Above -->
+        <div class="grid grid-cols-3 gap-4 mb-4">
+          <!-- 1 card -->
+          <div class="bg-white p-4 rounded shadow ">
+            <h2 class="text-lg font-semibold">Total Sales</h2>
+            <p class="text-2xl text-green-500">1500$</p>
+          </div>
+          <!-- 2 card -->
+          <div class="bg-white p-4 rounded shadow">
+            <h2 class="text-lg font-semibold">Total Purchases</h2>
+            <p class="text-2xl text-red-500">800$</p>
+          </div>
+          <!-- 3 card -->
+          <div class="bg-white p-4 rounded shadow">
+            <h2 class="text-lg font-semibold">Net Profit</h2>
+            <p class="text-2xl text-blue-500">700$</p>
+          </div>
+        </div>
+        <!-- End of section cards -->
+      </section>
+      <h1 class="text-2xl font-bold mb-4">Welcome to the Dashboard</h1>
+
+
+      <!-- Main Div for The Clothes Cards  -->
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+        <!-- Example Clothes Card -->
+        <div class="bg-white p-3 sm:p-4 rounded-2xl shadow hover:bg-green-200 transition duration-300 transform hover:scale-105 hover:translate-y-[5px]">
+          <img src="image1.jpg" alt="Clothes" class="w-full h-[150px] sm:h-[180px] md:h-[200px] object-cover mb-2 rounded">
+          <h3 class="text-base sm:text-lg md:text-xl font-semibold">Skirts</h3>
+          <span class="text-sm text-gray-400">Available 30.</span>
+          <p class="text-lg sm:text-xl md:text-2xl text-green-500 font-semibold">30,000 /=</p>
+          <button class="bg-blue-500 text-white p-2 rounded-2xl mt-3 shadow hover:bg-blue-600 w-full">Add to Cart</button>
+        </div>
+        <!-- Second Clothes Card -->
+         <div class="bg-white p-3 sm:p-4 rounded-2xl shadow hover:bg-green-200 transition duration-300 transform hover:scale-105 hover:translate-y-[5px]">
+          <img src="image2.jpg" alt="Clothes" class="w-full h-[150px] sm:h-[180px] md:h-[200px] object-cover mb-2 rounded">
+          <h3 class="text-base sm:text-lg md:text-xl font-semibold">T-Shirts</h3>
+          <span class="text-sm text-gray-400">Available 10.</span>
+          <p class="text-lg sm:text-xl md:text-2xl text-green-500 font-semibold">10,000 /=Tsh</p>
+          <button class="bg-blue-500 text-white p-2 rounded-2xl mt-3 shadow hover:bg-blue-600 w-full">Add to Cart</button>
+        </div>
+
+        <!-- Third Clothes Card -->
+         <div class="bg-white p-3 sm:p-4 rounded-2xl shadow hover:bg-green-200 transition duration-300 transform hover:scale-105 hover:translate-y-[5px]">
+          <img src="image3.jpg" alt="Clothes" class="w-full h-[150px] sm:h-[180px] md:h-[200px] object-cover mb-2 rounded">
+          <h3 class="text-base sm:text-lg md:text-xl font-semibold">Taulo</h3>
+          <span class="text-sm text-gray-400">Available 20.</span>
+          <p class="text-lg sm:text-xl md:text-2xl text-green-500 font-semibold">20,000 /=</p>
+          <button class="bg-blue-500 text-white p-2 rounded-2xl mt-3 shadow hover:bg-blue-600 w-full">Add to Cart</button>
+        </div>
+         <!-- Fourth Clothes Card -->
+          <div class="bg-white p-3 sm:p-4 rounded-2xl shadow hover:bg-green-200 transition duration-300 transform hover:scale-105 hover:translate-y-[5px]">
+            <img src="image4.jpg" alt="Clothes" class="w-full h-[150px] sm:h-[180px] md:h-[200px] object-cover mb-2 rounded">
+            <h3 class="text-base sm:text-lg md:text-xl font-semibold">Jeans</h3>
+            <span class="text-sm text-gray-400">Available 15.</span>
+            <p class="text-lg sm:text-xl md:text-2xl text-green-500 font-semibold">15,000 /=</p>
+            <button class="bg-blue-500 text-white p-2 rounded-2xl mt-3 shadow hover:bg-blue-600 w-full">Add to Cart</button>
+          </div>
+            <!-- Fifth Clothes Card -->
+          <div class="bg-white p-3 sm:p-4 rounded-2xl shadow hover:bg-green-200 transition duration-300 transform hover:scale-105 hover:translate-y-[5px]">
+            <img src="image5.jpg" alt="Clothes" class="w-full h-[150px] sm:h-[180px] md:h-[200px] object-cover mb-2 rounded">
+            <h3 class="text-base sm:text-lg md:text-xl font-semibold">Shirts</h3>
+            <span class="text-sm text-gray-400">Available 25.</span>
+            <p class="text-lg sm:text-xl md:text-2xl text-green-500 font-semibold">25,000 /=</p>
+            <button class="bg-blue-500 text-white p-2 rounded-2xl mt-3 shadow hover:bg-blue-600 w-full">Add to Cart</button>
+          </div>
+
+
+          <!-- sixth Clothes Card -->
+         <div class="bg-white p-3 sm:p-4 rounded-2xl shadow hover:bg-green-200 transition duration-300 transform hover:scale-105 hover:translate-y-[5px]">
+          <img src="image2.jpg" alt="Clothes" class="w-full h-[150px] sm:h-[180px] md:h-[200px] object-cover mb-2 rounded">
+          <h3 class="text-base sm:text-lg md:text-xl font-semibold">Dresses</h3>
+          <span class="text-sm text-gray-400">Available 20.</span>
+          <p class="text-lg sm:text-xl md:text-2xl text-green-500 font-semibold">20,000 /=</p>
+          <button class="bg-blue-500 text-white p-2 rounded-2xl mt-3 shadow hover:bg-blue-600 w-full">Add to Cart</button>
+        </div>
+
+        <!-- seventh Clothes Card -->
+         <div class="bg-white p-3 sm:p-4 rounded-2xl shadow hover:bg-green-200 transition duration-300 transform hover:scale-105 hover:translate-y-[5px]">
+          <img src="image3.jpg" alt="Clothes" class="w-full h-[150px] sm:h-[180px] md:h-[200px] object-cover mb-2 rounded">
+          <h3 class="text-base sm:text-lg md:text-xl font-semibold">Hoodies</h3>
+          <span class="text-sm text-gray-400">Available 15.</span>
+          <p class="text-lg sm:text-xl md:text-2xl text-green-500 font-semibold">15,000 /=</p>
+          <button class="bg-blue-500 text-white p-2 rounded-2xl mt-3 shadow hover:bg-blue-600 w-full">Add to Cart</button>
+        </div>
+
+        <!-- eighth Clothes Card -->
+         <div class="bg-white p-3 sm:p-4 rounded-2xl shadow">
+          <img src="image4.jpg" alt="Clothes" class="w-full h-[150px] sm:h-[180px] md:h-[200px] object-cover mb-2 rounded">
+          <h3 class="text-base sm:text-lg md:text-xl font-semibold">Jeans</h3>
+          <span class="text-sm text-gray-400">Available 15.</span>
+          <p class="text-lg sm:text-xl md:text-2xl text-green-500 font-semibold">15,000 /=</p>
+          <button class="bg-blue-500 text-white p-2 rounded-2xl mt-3 shadow hover:bg-blue-600 w-full">Add to Cart</button>
+        </div>
+          <!-- ninth Clothes Card -->
+          <div class="bg-white p-3 sm:p-4 rounded-2xl shadow">
+            <img src="image5.jpg" alt="Clothes" class="w-full h-[150px] sm:h-[180px] md:h-[200px] object-cover mb-2 rounded">
+            <h3 class="text-base sm:text-lg md:text-xl font-semibold">Shirts</h3>
+            <span class="text-sm text-gray-400">Available 25.</span>
+            <p class="text-lg sm:text-xl md:text-2xl text-green-500 font-semibold">25,000 /=</p>
+            <button class="bg-blue-500 text-white p-2 rounded-2xl mt-3 shadow hover:bg-blue-600 w-full">Add to Cart</button>
+        </div>
+
+        
+
+
+
+
+    </div>
+<!-- End of Content and Cards -->
+
+
+  </div>
+
+
+  <script>
+    let button =document.getElementById("button");
+
+    let side=document.getElementById("hide")
+    side.classList.add("hidden");
+    button.addEventListener("click",()=>{
+     side.classList.toggle("hidden");
+    console.log(side);
+    
+    })
+
+
+    let message = document.getElementById("message");
+    let cancel = document.getElementById("cancel");
+    let loading = document.getElementById("loading");
+
+    // Close message when cancel button clicked
+    cancel.addEventListener("click", () => {
+      message.classList.add("hidden");
+    });
+
+    // Add to Cart functionality
+    let addToCartButtons = document.querySelectorAll(".bg-blue-500");
+    addToCartButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        // STEP 1: Show loading screen
+        loading.classList.remove("hidden");
+
+        // STEP 2: After 5 seconds, hide loading and show message
+        setTimeout(() => {
+          loading.classList.add("hidden");
+          message.classList.remove("hidden");
+        }, 5000);
+
+        // STEP 3: After 5 seconds total, hide message
+        setTimeout(() => {
+          message.classList.add("hidden");
+        }, 9000);
+      });
+    });
+       
+
+  </script>
+  
+
+</body>
+</html>
